@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather API App</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@200..800&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mystyles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tarekraafat/autocomplete.js@10.2.9/dist/autoComplete.min.js"></script>
+    <script type="module"  src="main.js"></script>
+
+</head>
+<body>
+    <header class="header">
+        <div class="container-brand">
+            <img src="images/logo.svg" alt="Image with the logo">
+        </div>
+        <div class="container-dropdown">
+            <button type="button" aria-haspopup="true" aria-expanded="false">Units</button>
+        </div>
+        <div class="tooltip hidden" >
+            <ul class="tooltip-container">
+            <li class="leading btn">Switch to Imperial</li> 
+            <li class="label">Temperature
+                <ul id="first-list" class="list" >
+                    <li class="leading">Celsius (°C) <img data-temp="Celsius" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                    <li class="leading">Fahrenheit (°F)<img data-temp="Fahrenheit" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                </ul>
+            </li>
+            <li class="label">Wind Speed
+                <ul id="second-list" class="list" >
+                    <li class="leading">km/h <img data-temp="kmh" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                    <li class="leading">mph <img data-temp="mph" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                </ul>
+            </li>
+            <li class="label">
+                Precipitation
+                <ul id="third-list" class="list">
+                    <li class="leading">Millimeters (mm) <img data-temp="mm" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                    <li class="leading">Inches (in) <img data-temp="in" class="img-fluid hidden" src="images/icon-checkmark.svg" alt=""></li>
+                </ul>
+            </li>
+            </ul>
+        </div>
+    </header>
+    <section class="container-error hidden" aria-hidden="true">
+            <img src="images/icon-error.svg" alt="Icon with an error">
+            <h2 class="lead">Something went wrong</h2>
+            <div class="wrapper-error">
+            <p class="error-lead">We couldn't connect to the server(API error). Please try again in a few moments</p>
+            </div>
+            <button type="button" class="btn-retry">Retry</button>
+        </section>
+    <main class="container">
+        <div class="wrapper">
+        <h1 class="lead">How's the <br> sky looking <br> today?</h1>
+        </div>
+        <form class="container-mt2">
+            <label for="autoComplete" class="visually-hidden">Introduce a place(city,country)</label>
+            <div class="input-wrapper">
+            <input class="form-control" type="text" name="text" id="autoComplete" value="" placeholder="Search for a place...">
+            </div>
+            <button type="submit" class="btn-blue" tabindex="0">Search</button>
+        </form>
+        <p class="errorParagraph hidden" aria-hidden="true"> No search result found!</p>
+        <div class="searchProgress-Container hidden"  aria-hidden="true">
+            <img src="images/icon-loading.svg" alt="Image with some loading">
+            <p class="error-lead">Search in progress</p>
+        </div>
+        <div class="container-grid">
+            <div class="vertical-container">
+            <div class="container-mt1">
+           <section class="row">
+            <h2 class="text-primary">Berlin, Germany</h2>
+            <h3 class="text-secondary">Tuesday, Aug 5, 2025</h3>
+            </section>
+            <div class="image-container">
+            <img class="img-weather" src="images/icon-sunny.webp" alt="Image with the weather">
+            <p class="paragraph">20°</p> 
+            </div>
+            </div>
+            <div class="boxes">
+                <article class="article">
+                    <h3 class="text-lead">Feels Like</h3>
+                    <p id="feels-likeparagraph" class="text-lg">18°</p>
+                </article>
+                <article class="article">
+                    <h3 class="text-lead">Humidity</h3>
+                    <p id="humidity-paragraph" class="text-lg">46%</p>
+                </article>
+                <article class="article">
+                    <h3 class="text-lead">Wind</h3>
+                    <p id="wind-paragraph" class="text-lg">14 km/h</p>
+                </article>
+                <article class="article">
+                    <h3 class="text-lead">Precipitation</h3>
+                    <p id="precipitation-paragraph" class="text-lg">0 mm</p>
+                </article>
+            </div>
+            <h3 class="text-sm">Daily forecast</h3>
+            <div class="col-md">
+            <article class="day-container" >
+                <h3 class="text-lead">Sun</h3>
+                <img src="images/icon-rain.webp" alt="Icon with some raining">
+                <section class="container-fluid">
+                    <h3 class="small max">20°</h3>
+                    <h3 class="small">14°</h3>
+                </section>
+            </article>
+            <article class="day-container">
+                <h3 class="text-lead">Mon</h3>
+                <img src="images/icon-drizzle.webp" alt="Icon with some drizzle">
+                <section class="container-fluid">
+                    <h3 class="small max">21°</h3>
+                    <h3 class="small">15°</h3>
+                </section>
+            </article>
+            <article class="day-container">
+                <h3 class="text-lead">Tue</h3>
+                <img src="images/icon-sunny.webp" alt="Icon with a sunny state">
+                <section class="container-fluid">
+                    <h3 class="small max">24°</h3>
+                    <h3 class="small">14°</h3>
+                </section>
+            </article>
+            <article class="day-container" >
+                <h3 class="text-lead">Wed</h3>
+                <img src="images/icon-partly-cloudy.webp" alt="Icon with a partly cloudy weather">
+                <section class="container-fluid">
+                    <h3 class="small max">25°</h3>
+                    <h3 class="small">13°</h3>
+                </section>
+            </article>
+            <article class="day-container" >
+                <h3 class="text-lead">Thu</h3>
+                <img src="images/icon-storm.webp" alt="Icon which shows a storm">
+                <section class="container-fluid">
+                    <h3 class="small max">21°</h3>
+                    <h3 class="small">15°</h3>
+                </section>
+            </article>
+            <article class="day-container" >
+                <h3 class="text-lead">Fri</h3>
+                <img src="images/icon-snow.webp" alt="Icon with snowing">
+                <section class="container-fluid">
+                    <h3 class="small max">25°</h3>
+                    <h3 class="small">16°</h3>
+                </section>
+            </article>
+            <article class="day-container">
+                <h3 class="text-lead">Sat</h3>
+                <img src="images/icon-fog.webp" alt="Icon with fog">
+                <section class="container-fluid">
+                    <h3 class="small max">24°</h3>
+                    <h3 class="small">15°</h3>
+                </section>
+            </article>
+            </div>
+            </div>
+        <div class="horizontal-container">
+            <section class="section">
+                <h3 class="leading">Hourly forecast</h3>
+                <button type="button" class="btn-dropdown">Monday</button>
+            </section>
+            <div class="dropdown hidden">
+                <ul>
+                   <li class="leading" data-day="1">Monday</li>
+                   <li class="leading" data-day="2">Tuesday</li> 
+                   <li class="leading" data-day="3">Wed</li>
+                    <li class="leading" data-day="4">Thu</li>
+                    <li class="leading" data-day="5">Friday</li>
+                    <li class="leading" data-day="6">Saturday</li>
+                    <li class="leading" data-day="0">Sunday</li>
+                    </ul>
+
+            </div>
+            <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-overcast.webp" alt="Image with the weather at 3PM">
+                        <h3 class="text-lead">3 PM</h3>
+                    </section>
+                    <span class="small">20°</span>
+                </div>
+            </div>
+               <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-partly-cloudy.webp" alt="Image with the weather at 4 PM">
+                        <h3 class="text-lead">4 PM</h3>
+                    </section>
+                    <span class="small">20°</span>
+                </div>
+               </div>
+               <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-sunny.webp" alt="Image with the weather at 5 PM">
+                        <h3 class="text-lead">5 PM</h3>
+                    </section>
+                    <span class="small">20°</span>
+                </div>
+            </div>
+               <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-overcast.webp" alt="Image with the weather at 6 PM">
+                        <h3 class="text-lead">6 PM</h3>
+                    </section>
+                    <span class="small">19°</span>
+                </div>
+            </div>
+               <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-snow.webp" alt="Image with the weather at 7 PM">
+                        <h3 class="text-lead">7 PM</h3>
+                    </section>
+                    <span class="small">18°</span>
+                </div>
+            </div>
+               <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-fog.webp" alt="Image with the weather at 8 PM">
+                        <h3 class="text-lead">8 PM</h3>
+                    </section>
+                    <span class="small">18°</span>
+                </div>
+            </div>
+            <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-snow.webp" alt="Image with the weather at 9 PM">
+                        <h3 class="text-lead">9 PM</h3>
+                    </section>
+                    <span class="small">17°</span>
+                </div>
+            </div>
+             <div class="container-mt3">
+                <div class="section-fluid">
+                    <section class="column">
+                        <img src="images/icon-overcast.webp" alt="Image with the weather at 10 PM">
+                        <h3 class="text-lead">10 PM</h3>
+                    </section>
+                    <span class="small">17°</span>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+</body>
+</html>
